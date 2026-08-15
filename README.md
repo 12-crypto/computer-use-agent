@@ -1,4 +1,4 @@
-# Computer-Use Automation System (interface.ai Take-Home)
+# Computer-Use Automation System 
 
 An automated back-office banking software agent system for **ParaBank** (Parasoft's public demo banking app at `https://parabank.parasoft.com/parabank`).
 
