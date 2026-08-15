@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "12:45:01",
+    "action": "Operator attached to CDP session"
+  },
+  {
+    "timestamp": "12:45:15",
+    "action": "Navigated to transfer form"
+  },
+  {
+    "timestamp": "12:45:30",
+    "action": "Handed back control to agent"
+  }
+]

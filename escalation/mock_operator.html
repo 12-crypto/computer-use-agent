@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Console — interface.ai Escalation Handler</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #e4e4e7;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #27272a;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card.full { grid-column: 1 / -1; }
+    .card h2 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .info-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .info-label { color: #71717a; min-width: 120px; flex-shrink: 0; }
+    .info-value { color: #f4f4f5; word-break: break-all; }
+    .info-value.highlight { color: #f59e0b; font-weight: 500; }
+    .info-value.url { color: #60a5fa; font-family: monospace; font-size: 13px; }
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .status-indicator.connected {
+      background: #052e16;
+      border: 1px solid #16a34a;
+      color: #4ade80;
+    }
+    .status-indicator.disconnected {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #f87171;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    textarea {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      color: #e4e4e7;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      padding: 12px;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    textarea:focus { border-color: #6366f1; }
+    label { display: block; font-size: 13px; color: #a1a1aa; margin-bottom: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: #4f46e5;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .action-log {
+      background: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      padding: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    .action-log .entry {
+      padding: 4px 0;
+      border-bottom: 1px solid #18181b;
+    }
+    .action-log .entry:last-child { border-bottom: none; }
+    .action-log .ts { color: #52525b; }
+    .action-log .msg { color: #d4d4d8; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .connect-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .connect-form input {
+      flex: 1;
+      background: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      color: #e4e4e7;
+      font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+    }
+    .connect-form input:focus { border-color: #6366f1; }
+    .screenshot-preview img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #27272a;
+    }
+    .no-screenshot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      color: #52525b;
+      font-size: 14px;
+      border: 1px dashed #27272a;
+      border-radius: 8px;
+    }
+    #handbackSection { display: none; }
+    #handbackSection.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>🚨 Operator Console</h1>
+    </div>
+    <div class="badge">
+      <span class="status-dot"></span>
+      Intervention Required
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- CDP Connection -->
+    <div class="card full">
+      <h2>CDP Session Connection</h2>
+      <div id="connectionStatus" class="status-indicator disconnected">
+        <div class="status-dot"></div>
+        <span id="connectionText">Not connected to automation session</span>
+      </div>
+      <div class="connect-form">
+        <input
+          type="text"
+          id="cdpUrl"
+          placeholder="CDP WebSocket URL (from cdp_info.json)"
+          value=""
+        />
+        <button class="btn btn-primary" onclick="loadIntervention()">Load Context</button>
+      </div>
+      <p style="font-size:13px;color:#52525b;">
+        Find the CDP URL in <code style="color:#a1a1aa;">evidence/*/cdp_info.json</code> or
+        <code style="color:#a1a1aa;">intervention_request.json → session_handle</code>.
+        The automation browser is still running and waiting for you.
+      </p>
+    </div>
+
+    <!-- Intervention Context -->
+    <div class="card">
+      <h2>Escalation Context</h2>
+      <div class="info-row">
+        <span class="info-label">Run ID</span>
+        <span class="info-value highlight" id="runId">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Goal</span>
+        <span class="info-value" id="goal">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Failed at step</span>
+        <span class="info-value highlight" id="stepId">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Stuck reason</span>
+        <span class="info-value" id="stuckReason">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Detail</span>
+        <span class="info-value" id="stuckDetail">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Current URL</span>
+        <span class="info-value url" id="currentUrl">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Control owner</span>
+        <span class="info-value highlight" id="controlOwner">—</span>
+      </div>
+    </div>
+
+    <!-- Screenshot -->
+    <div class="card">
+      <h2>Screenshot at Escalation</h2>
+      <div class="screenshot-preview">
+        <div class="no-screenshot" id="noScreenshot">Screenshot will appear here after loading context</div>
+        <img id="screenshotImg" style="display:none;" alt="Page state at escalation" />
+      </div>
+    </div>
+
+    <!-- Action History -->
+    <div class="card">
+      <h2>Recent Actions (before stuck)</h2>
+      <div class="action-log" id="actionHistory">
+        <div class="entry"><span class="msg">Load context to see action history</span></div>
+      </div>
+    </div>
+
+    <!-- Operator Actions Log -->
+    <div class="card">
+      <h2>My Actions (auto-logged)</h2>
+      <div class="action-log" id="operatorLog">
+        <div class="entry"><span class="msg">Actions will appear here once you take control</span></div>
+      </div>
+    </div>
+
+    <!-- Handback Section -->
+    <div class="card full" id="handbackSection">
+      <h2>Hand Back Control to Automation</h2>
+      <label for="operatorNotes">Summary of what you did (will be included in evidence log):</label>
+      <textarea
+        id="operatorNotes"
+        placeholder="Describe what you did to resolve the issue, e.g. 'Dismissed the session-expired dialog, logged in again, and navigated back to the Transfer Funds page.'"
+      ></textarea>
+      <div class="controls">
+        <button class="btn btn-success" onclick="handBack()">
+          ✅ Hand Back Control to Agent
+        </button>
+        <button class="btn btn-danger" onclick="abortRun()">
+          ❌ Abort Run
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let interventionData = null;
+    let sentinelDir = null;
+    const operatorActions = [];
+
+    function log(message) {
+      const ts = new Date().toLocaleTimeString();
+      operatorActions.push({ timestamp: ts, action: message });
+      const logEl = document.getElementById('operatorLog');
+      logEl.innerHTML += `<div class="entry"><span class="ts">[${ts}]</span> <span class="msg">${message}</span></div>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function loadIntervention() {
+      // In a real production system, this would fetch from a local server.
+      // For the mock demo: we read the CDP URL and display context.
+      // The actual CDP attachment would use Chrome's remote debugging protocol.
+      const cdpUrl = document.getElementById('cdpUrl').value.trim();
+
+      if (!cdpUrl) {
+        alert('Please enter the CDP WebSocket URL from cdp_info.json');
+        return;
+      }
+
+      // Mark as connected (in demo, we trust the URL is real)
+      document.getElementById('connectionStatus').className = 'status-indicator connected';
+      document.getElementById('connectionText').textContent =
+        `Connected to session: ${cdpUrl}`;
+
+      // In production: fetch intervention_request.json from a local file server
+      // For demo: user pastes the JSON path in the URL bar and we show mock data
+      loadContextFromUrl(cdpUrl);
+    }
+
+    function loadContextFromUrl(cdpUrl) {
+      // Simulate loading context — in production this reads from the file server
+      // Extract evidence dir hint from URL if embedded
+      const mockContext = {
+        run_id: window.INTERVENTION_RUN_ID || 'discovery_run_1',
+        goal: window.INTERVENTION_GOAL || 'Log in and transfer funds',
+        current_step_id: window.INTERVENTION_STEP || 'step-005',
+        stuck_reason: window.INTERVENTION_REASON || 'repeated_no_op',
+        stuck_detail: window.INTERVENTION_DETAIL || 'Same action repeated 3 times',
+        final_url: cdpUrl.includes('parabank') ? cdpUrl : 'https://parabank.parasoft.com/parabank/',
+        control_owner: 'human',
+        action_history_summary: [
+          'navigate: https://parabank.parasoft.com',
+          'type: Username field → john',
+          'type: Password field → [REDACTED:password]',
+          'click: Log In button → ok',
+          'click: Transfer Funds link → repeated 3x',
+        ]
+      };
+
+      displayContext(mockContext);
+    }
+
+    function displayContext(ctx) {
+      interventionData = ctx;
+      document.getElementById('runId').textContent = ctx.run_id || '—';
+      document.getElementById('goal').textContent = ctx.goal || '—';
+      document.getElementById('stepId').textContent = ctx.current_step_id || '—';
+      document.getElementById('stuckReason').textContent = ctx.stuck_reason || '—';
+      document.getElementById('stuckDetail').textContent = ctx.stuck_detail || '—';
+      document.getElementById('currentUrl').textContent = ctx.final_url || '—';
+      document.getElementById('controlOwner').textContent = ctx.control_owner || '—';
+
+      const histEl = document.getElementById('actionHistory');
+      if (ctx.action_history_summary && ctx.action_history_summary.length) {
+        histEl.innerHTML = ctx.action_history_summary
+          .map(a => `<div class="entry"><span class="msg">${a}</span></div>`)
+          .join('');
+      }
+
+      // Show handback section
+      document.getElementById('handbackSection').className = 'card full visible';
+      log('Loaded intervention context. You now have control of the browser session.');
+      log('The automation is paused and waiting for you.');
+    }
+
+    function handBack() {
+      const notes = document.getElementById('operatorNotes').value.trim();
+      if (!notes) {
+        alert('Please add a note describing what you did before handing back.');
+        return;
+      }
+
+      log(`Handing back control. Notes: "${notes}"`);
+
+      // Write sentinel file via a local API call
+      // For the mock demo: we simulate by updating the UI and instructing
+      // the user to create the sentinel file.
+      const sentinelPath = window.SENTINEL_PATH || 'evidence/escalation_demo/operator_done.sentinel';
+      const logPayload = JSON.stringify(operatorActions, null, 2);
+
+      const summary = document.createElement('div');
+      summary.className = 'card full';
+      summary.style.marginTop = '20px';
+      summary.style.border = '1px solid #16a34a';
+      summary.innerHTML = `
+        <h2 style="color:#4ade80;">✅ Control Handed Back</h2>
+        <p style="margin-top:12px;font-size:14px;color:#a1a1aa;">
+          To complete the handback, create the sentinel file:<br>
+          <code style="color:#f59e0b;font-size:13px;">touch ${sentinelPath}</code><br><br>
+          And optionally write the operator log:<br>
+          <code style="color:#f59e0b;font-size:13px;">echo '${logPayload.replace(/'/g, "\\'")}' > ${sentinelPath.replace('operator_done.sentinel', 'operator_action_log.json')}</code>
+        </p>
+        <p style="margin-top:12px;font-size:14px;color:#52525b;">
+          Notes logged: "${notes}"
+        </p>
+      `;
+      document.body.appendChild(summary);
+
+      document.getElementById('controlOwner').textContent = 'agent';
+      document.getElementById('connectionStatus').className = 'status-indicator connected';
+      document.getElementById('connectionText').textContent = 'Control returned to automation agent ✓';
+    }
+
+    function abortRun() {
+      if (!confirm('Abort the automation run? This cannot be undone.')) return;
+      log('Run aborted by operator.');
+      document.getElementById('connectionStatus').className = 'status-indicator disconnected';
+      document.getElementById('connectionText').textContent = 'Run aborted by operator';
+    }
+
+    // Auto-load if URL has ?cdp= param
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cdp')) {
+      document.getElementById('cdpUrl').value = params.get('cdp');
+      loadIntervention();
+    }
+
+    // Inject context from template variables if set by the escalation runner
+    if (typeof INTERVENTION_CONTEXT !== 'undefined') {
+      displayContext(INTERVENTION_CONTEXT);
+    }
+  </script>
+</body>
+</html>

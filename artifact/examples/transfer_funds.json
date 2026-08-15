@@ -1,0 +1,728 @@
+{
+  "capability_id": "transfer-funds",
+  "version": "1.0.0",
+  "description": "Transfer a specified amount from one ParaBank account to another. Handles insufficient-funds and invalid-account business outcomes. Produces a confirmation ID on success.",
+  "approval_state": "approved",
+  "created_from_run_id": "discovery_run_1",
+  "created_at": "2024-01-15T10:00:00Z",
+  "tags": ["banking", "transfer", "parabank"],
+
+  "app_signature": {
+    "app_name": "ParaBank",
+    "app_version": "2.0",
+    "domain_pattern": "parabank.parasoft.com",
+    "landmark_elements": [
+      "ParaBank | Welcome | Online Banking",
+      "Customer Login",
+      "Accounts Overview"
+    ],
+    "structural_fingerprint": null
+  },
+
+  "input_schema": [
+    {
+      "name": "from_account_id",
+      "type": "account_id",
+      "required": true,
+      "description": "Source account number to transfer funds from",
+      "validation_pattern": "^[0-9]{5,12}$",
+      "min_value": null,
+      "max_value": null,
+      "example": "12345"
+    },
+    {
+      "name": "to_account_id",
+      "type": "account_id",
+      "required": true,
+      "description": "Destination account number to transfer funds to",
+      "validation_pattern": "^[0-9]{5,12}$",
+      "min_value": null,
+      "max_value": null,
+      "example": "67890"
+    },
+    {
+      "name": "amount",
+      "type": "currency",
+      "required": true,
+      "description": "Amount in USD to transfer (positive, max 2 decimal places)",
+      "validation_pattern": "^[0-9]+(\\.[0-9]{1,2})?$",
+      "min_value": 0.01,
+      "max_value": 999999.99,
+      "example": "50.00"
+    }
+  ],
+
+  "output_schema": [
+    {
+      "name": "confirmation_id",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "heading",
+          "name": "Transfer Complete!",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "role": null,
+            "name": "Transfer Complete!",
+            "exact": true,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 8000,
+        "description": "Confirmation heading on the transfer success page"
+      },
+      "attribute": "text_content",
+      "description": "Full text of the transfer confirmation block (includes account IDs and amount)",
+      "extract_pattern": null
+    },
+    {
+      "name": "transfer_amount_confirmed",
+      "locator": {
+        "primary": {
+          "kind": "text",
+          "role": null,
+          "name": null,
+          "exact": false,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {"has_text": "$"}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "#showResult .ng-binding",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Amount shown on confirmation page"
+      },
+      "attribute": "text_content",
+      "description": "Dollar amount as confirmed by the UI",
+      "extract_pattern": "\\$([\\d,]+\\.\\d{2})"
+    }
+  ],
+
+  "steps": [
+    {
+      "step_id": "step-001",
+      "action_type": "navigate",
+      "locator": null,
+      "value": "https://parabank.parasoft.com/parabank/index.htm",
+      "checkpoint": {
+        "type": "text_present",
+        "text": "Customer Login",
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 10000,
+        "description": "Login page must be present before attempting authentication"
+      },
+      "risk_level": "read",
+      "allow_escalation": true,
+      "description": "Navigate to the ParaBank login page"
+    },
+    {
+      "step_id": "step-002",
+      "action_type": "type",
+      "locator": {
+        "primary": {
+          "kind": "label",
+          "role": null,
+          "name": "Username",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "placeholder",
+            "role": null,
+            "name": "Username",
+            "exact": false,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          },
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[name='username']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Username input field on login form"
+      },
+      "value": "{{username}}",
+      "checkpoint": {
+        "type": "element_enabled",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "label",
+            "role": null,
+            "name": "Username",
+            "exact": false,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [
+            {
+              "kind": "css",
+              "role": null,
+              "name": null,
+              "exact": true,
+              "selector": "input[name='username']",
+              "frame_selector": null,
+              "filters": {}
+            }
+          ],
+          "timeout_ms": 3000,
+          "description": "Username field is enabled"
+        },
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 3000,
+        "description": "Username field accepted input"
+      },
+      "risk_level": "write",
+      "allow_escalation": false,
+      "description": "Type username credential — value is a template placeholder, never stored"
+    },
+    {
+      "step_id": "step-003",
+      "action_type": "type",
+      "locator": {
+        "primary": {
+          "kind": "label",
+          "role": null,
+          "name": "Password",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[name='password']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Password input field on login form"
+      },
+      "value": "{{password}}",
+      "checkpoint": {
+        "type": "element_enabled",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "label",
+            "role": null,
+            "name": "Password",
+            "exact": false,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [
+            {
+              "kind": "css",
+              "role": null,
+              "name": null,
+              "exact": true,
+              "selector": "input[name='password']",
+              "frame_selector": null,
+              "filters": {}
+            }
+          ],
+          "timeout_ms": 3000,
+          "description": "Password field is enabled"
+        },
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 3000,
+        "description": "Password field accepted input"
+      },
+      "risk_level": "write",
+      "allow_escalation": false,
+      "description": "Type password credential — placeholder only, value never stored in artifact"
+    },
+    {
+      "step_id": "step-004",
+      "action_type": "click",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "button",
+          "name": "Log In",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[type='submit'][value='Log In']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Login submit button"
+      },
+      "value": null,
+      "checkpoint": {
+        "type": "text_present",
+        "text": "Accounts Overview",
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 10000,
+        "description": "Accounts Overview page must be visible after successful login"
+      },
+      "risk_level": "write",
+      "allow_escalation": true,
+      "description": "Submit login form and wait for accounts overview"
+    },
+    {
+      "step_id": "step-005",
+      "action_type": "click",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "link",
+          "name": "Transfer Funds",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "role": null,
+            "name": "Transfer Funds",
+            "exact": true,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Transfer Funds nav link in the sidebar"
+      },
+      "value": null,
+      "checkpoint": {
+        "type": "text_present",
+        "text": "Transfer Funds",
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 8000,
+        "description": "Transfer Funds form page must be loaded"
+      },
+      "risk_level": "read",
+      "allow_escalation": true,
+      "description": "Navigate to the Transfer Funds page via the sidebar link"
+    },
+    {
+      "step_id": "step-006",
+      "action_type": "select",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "combobox",
+          "name": "From Account#",
+          "exact": false,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "select#fromAccountId",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "From Account dropdown"
+      },
+      "value": "{{from_account_id}}",
+      "checkpoint": {
+        "type": "attribute_equals",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "select#fromAccountId",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 5000,
+          "description": "From account select element"
+        },
+        "attribute_name": "value",
+        "attribute_value": "{{from_account_id}}",
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 5000,
+        "description": "Selected from-account matches the requested account ID"
+      },
+      "risk_level": "write",
+      "allow_escalation": true,
+      "description": "Select the source account from the dropdown"
+    },
+    {
+      "step_id": "step-007",
+      "action_type": "select",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "combobox",
+          "name": "To Account#",
+          "exact": false,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "select#toAccountId",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "To Account dropdown"
+      },
+      "value": "{{to_account_id}}",
+      "checkpoint": {
+        "type": "attribute_equals",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "select#toAccountId",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 5000,
+          "description": "To account select element"
+        },
+        "attribute_name": "value",
+        "attribute_value": "{{to_account_id}}",
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 5000,
+        "description": "Selected to-account matches the requested account ID"
+      },
+      "risk_level": "write",
+      "allow_escalation": true,
+      "description": "Select the destination account from the dropdown"
+    },
+    {
+      "step_id": "step-008",
+      "action_type": "clear",
+      "locator": {
+        "primary": {
+          "kind": "label",
+          "role": null,
+          "name": "Amount",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input#amount",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Amount input field — clear before typing"
+      },
+      "value": null,
+      "checkpoint": {
+        "type": "element_enabled",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input#amount",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 3000,
+          "description": "Amount field is enabled"
+        },
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 3000,
+        "description": "Amount field is ready for input"
+      },
+      "risk_level": "write",
+      "allow_escalation": false,
+      "description": "Clear any existing value from the amount field"
+    },
+    {
+      "step_id": "step-009",
+      "action_type": "type",
+      "locator": {
+        "primary": {
+          "kind": "label",
+          "role": null,
+          "name": "Amount",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input#amount",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Amount input field"
+      },
+      "value": "{{amount}}",
+      "checkpoint": {
+        "type": "attribute_equals",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input#amount",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 3000,
+          "description": "Amount input field"
+        },
+        "attribute_name": "value",
+        "attribute_value": "{{amount}}",
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 3000,
+        "description": "Amount field contains the requested amount"
+      },
+      "risk_level": "write",
+      "allow_escalation": false,
+      "description": "Enter the transfer amount"
+    },
+    {
+      "step_id": "step-010",
+      "action_type": "click",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "button",
+          "name": "Transfer",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[type='submit'][value='Transfer']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Transfer submit button — IRREVERSIBLE action"
+      },
+      "value": null,
+      "checkpoint": {
+        "type": "text_present",
+        "text": "Transfer Complete!",
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 15000,
+        "description": "Confirmation page must appear after successful transfer"
+      },
+      "risk_level": "irreversible",
+      "allow_escalation": true,
+      "description": "Submit the transfer form — guarded by risk classifier before execution"
+    }
+  ],
+
+  "success_condition": {
+    "type": "text_present",
+    "text": "Transfer Complete!",
+    "locator": null,
+    "attribute_name": null,
+    "attribute_value": null,
+    "url_pattern": null,
+    "title_substring": null,
+    "min_count": null,
+    "timeout_ms": 5000,
+    "description": "Final confirmation: Transfer Complete! text present on page"
+  },
+
+  "error_handlers": [
+    {
+      "signal_pattern": "An internal error has occurred",
+      "signal_location": "page_text",
+      "response_class": "hard_failure",
+      "kind_label": "internal_server_error",
+      "recovery_action": null,
+      "description": "ParaBank server-side error — cannot recover, trigger escalation"
+    },
+    {
+      "signal_pattern": "Insufficient funds",
+      "signal_location": "page_text",
+      "response_class": "business_outcome",
+      "kind_label": "insufficient_funds",
+      "recovery_action": null,
+      "description": "Transfer declined because source account lacks sufficient balance"
+    },
+    {
+      "signal_pattern": "Invalid account|Account not found|An internal error has occurred",
+      "signal_location": "page_text",
+      "response_class": "business_outcome",
+      "kind_label": "invalid_account",
+      "recovery_action": null,
+      "description": "One or both account IDs do not exist in the system"
+    },
+    {
+      "signal_pattern": "Please enter a valid amount",
+      "signal_location": "page_text",
+      "response_class": "business_outcome",
+      "kind_label": "invalid_amount",
+      "recovery_action": null,
+      "description": "Amount field failed server-side validation"
+    },
+    {
+      "signal_pattern": "session.*expired|login.*again",
+      "signal_location": "page_url",
+      "response_class": "hard_failure",
+      "kind_label": "session_expired",
+      "recovery_action": null,
+      "description": "Session expired mid-flow — cannot recover deterministically"
+    },
+    {
+      "signal_pattern": "Error",
+      "signal_location": "page_title",
+      "response_class": "recoverable",
+      "kind_label": "page_error_recoverable",
+      "recovery_action": {
+        "step_id": "recover-001",
+        "action_type": "navigate",
+        "locator": null,
+        "value": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "checkpoint": {
+          "type": "text_present",
+          "text": "Transfer Funds",
+          "locator": null,
+          "attribute_name": null,
+          "attribute_value": null,
+          "url_pattern": null,
+          "title_substring": null,
+          "min_count": null,
+          "timeout_ms": 8000,
+          "description": "Transfer page reloaded successfully"
+        },
+        "risk_level": "read",
+        "allow_escalation": false,
+        "description": "Navigate back to transfer page on recoverable page error"
+      },
+      "description": "Generic page-level error — attempt navigation back to transfer form"
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "capability_id": "account-balance-lookup",
+  "version": "1.0.0",
+  "description": "Look up account balance and retrieve recent transactions for a specified ParaBank account. Returns balance, account type, and a list of recent transactions.",
+  "approval_state": "approved",
+  "created_from_run_id": "discovery_run_2",
+  "created_at": "2024-01-15T11:00:00Z",
+  "tags": ["banking", "account", "balance", "transactions", "parabank"],
+
+  "app_signature": {
+    "app_name": "ParaBank",
+    "app_version": "2.0",
+    "domain_pattern": "parabank.parasoft.com",
+    "landmark_elements": [
+      "ParaBank | Welcome | Online Banking",
+      "Customer Login",
+      "Accounts Overview"
+    ],
+    "structural_fingerprint": null
+  },
+
+  "input_schema": [
+    {
+      "name": "account_id",
+      "type": "account_id",
+      "required": true,
+      "description": "Account number to look up",
+      "validation_pattern": "^[0-9]{5,12}$",
+      "min_value": null,
+      "max_value": null,
+      "example": "12345"
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "required": true,
+      "description": "Login username — passed at runtime, never stored",
+      "validation_pattern": "^[a-zA-Z0-9_-]{2,50}$",
+      "min_value": null,
+      "max_value": null,
+      "example": "[REDACTED:username]"
+    },
+    {
+      "name": "password",
+      "type": "string",
+      "required": true,
+      "description": "Login password — passed at runtime, never stored",
+      "validation_pattern": null,
+      "min_value": null,
+      "max_value": null,
+      "example": "[REDACTED:password]"
+    }
+  ],
+
+  "output_schema": [
+    {
+      "name": "account_balance",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "role": null,
+          "name": null,
+          "exact": true,
+          "selector": "#accountDetails .ng-binding",
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "role": null,
+            "name": "$",
+            "exact": false,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 8000,
+        "description": "Account balance amount on the account detail page"
+      },
+      "attribute": "text_content",
+      "description": "Current account balance in USD",
+      "extract_pattern": "\\$([\\d,]+\\.\\d{2})"
+    },
+    {
+      "name": "account_type",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "role": null,
+          "name": null,
+          "exact": true,
+          "selector": "#accountType",
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [],
+        "timeout_ms": 5000,
+        "description": "Account type label (CHECKING or SAVINGS)"
+      },
+      "attribute": "text_content",
+      "description": "Account type (CHECKING or SAVINGS)",
+      "extract_pattern": null
+    },
+    {
+      "name": "transaction_count",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "role": null,
+          "name": null,
+          "exact": true,
+          "selector": "#transactionTable tbody tr",
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "role",
+            "role": "row",
+            "name": null,
+            "exact": false,
+            "selector": null,
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 8000,
+        "description": "Rows in the transaction table"
+      },
+      "attribute": "text_content",
+      "description": "Number of transactions shown in the table",
+      "extract_pattern": null
+    }
+  ],
+
+  "steps": [
+    {
+      "step_id": "step-001",
+      "action_type": "navigate",
+      "locator": null,
+      "value": "https://parabank.parasoft.com/parabank/index.htm",
+      "checkpoint": {
+        "type": "text_present",
+        "text": "Customer Login",
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 10000,
+        "description": "Login page is loaded"
+      },
+      "risk_level": "read",
+      "allow_escalation": true,
+      "description": "Navigate to the ParaBank login page"
+    },
+    {
+      "step_id": "step-002",
+      "action_type": "type",
+      "locator": {
+        "primary": {
+          "kind": "label",
+          "role": null,
+          "name": "Username",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[name='username']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Username field"
+      },
+      "value": "{{username}}",
+      "checkpoint": {
+        "type": "element_enabled",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[name='username']",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 3000,
+          "description": "Username field"
+        },
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 3000,
+        "description": "Username field active"
+      },
+      "risk_level": "write",
+      "allow_escalation": false,
+      "description": "Enter username"
+    },
+    {
+      "step_id": "step-003",
+      "action_type": "type",
+      "locator": {
+        "primary": {
+          "kind": "label",
+          "role": null,
+          "name": "Password",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[name='password']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Password field"
+      },
+      "value": "{{password}}",
+      "checkpoint": {
+        "type": "element_enabled",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[name='password']",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 3000,
+          "description": "Password field"
+        },
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 3000,
+        "description": "Password field active"
+      },
+      "risk_level": "write",
+      "allow_escalation": false,
+      "description": "Enter password"
+    },
+    {
+      "step_id": "step-004",
+      "action_type": "click",
+      "locator": {
+        "primary": {
+          "kind": "role",
+          "role": "button",
+          "name": "Log In",
+          "exact": true,
+          "selector": null,
+          "frame_selector": null,
+          "filters": {}
+        },
+        "fallbacks": [
+          {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "input[type='submit'][value='Log In']",
+            "frame_selector": null,
+            "filters": {}
+          }
+        ],
+        "timeout_ms": 5000,
+        "description": "Login submit button"
+      },
+      "value": null,
+      "checkpoint": {
+        "type": "text_present",
+        "text": "Accounts Overview",
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 10000,
+        "description": "Logged in successfully — accounts overview visible"
+      },
+      "risk_level": "write",
+      "allow_escalation": true,
+      "description": "Submit login"
+    },
+    {
+      "step_id": "step-005",
+      "action_type": "navigate",
+      "locator": null,
+      "value": "https://parabank.parasoft.com/parabank/activity.htm?id={{account_id}}",
+      "checkpoint": {
+        "type": "url_contains",
+        "text": null,
+        "locator": null,
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": "activity.htm",
+        "title_substring": null,
+        "min_count": null,
+        "timeout_ms": 10000,
+        "description": "Account activity page is loaded"
+      },
+      "risk_level": "read",
+      "allow_escalation": true,
+      "description": "Navigate directly to account activity page using account_id parameter"
+    },
+    {
+      "step_id": "step-006",
+      "action_type": "assert",
+      "locator": null,
+      "value": null,
+      "checkpoint": {
+        "type": "element_count_gte",
+        "text": null,
+        "locator": {
+          "primary": {
+            "kind": "css",
+            "role": null,
+            "name": null,
+            "exact": true,
+            "selector": "#accountDetails",
+            "frame_selector": null,
+            "filters": {}
+          },
+          "fallbacks": [],
+          "timeout_ms": 10000,
+          "description": "Account details section"
+        },
+        "attribute_name": null,
+        "attribute_value": null,
+        "url_pattern": null,
+        "title_substring": null,
+        "min_count": 1,
+        "timeout_ms": 10000,
+        "description": "Account details section has loaded"
+      },
+      "risk_level": "read",
+      "allow_escalation": true,
+      "description": "Assert that account details are visible before extracting"
+    }
+  ],
+
+  "success_condition": {
+    "type": "element_count_gte",
+    "text": null,
+    "locator": {
+      "primary": {
+        "kind": "css",
+        "role": null,
+        "name": null,
+        "exact": true,
+        "selector": "#accountDetails",
+        "frame_selector": null,
+        "filters": {}
+      },
+      "fallbacks": [],
+      "timeout_ms": 5000,
+      "description": "Account details block"
+    },
+    "attribute_name": null,
+    "attribute_value": null,
+    "url_pattern": null,
+    "title_substring": null,
+    "min_count": 1,
+    "timeout_ms": 5000,
+    "description": "Account details section is present and populated"
+  },
+
+  "error_handlers": [
+    {
+      "signal_pattern": "Account not found|could not be found",
+      "signal_location": "page_text",
+      "response_class": "business_outcome",
+      "kind_label": "account_not_found",
+      "recovery_action": null,
+      "description": "Requested account ID does not exist for this user"
+    },
+    {
+      "signal_pattern": "An internal error has occurred",
+      "signal_location": "page_text",
+      "response_class": "hard_failure",
+      "kind_label": "internal_server_error",
+      "recovery_action": null,
+      "description": "ParaBank server-side error"
+    },
+    {
+      "signal_pattern": "session.*expired|login.*again",
+      "signal_location": "page_url",
+      "response_class": "hard_failure",
+      "kind_label": "session_expired",
+      "recovery_action": null,
+      "description": "Session expired — re-login not attempted deterministically"
+    }
+  ]
+}

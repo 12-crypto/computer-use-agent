@@ -1,0 +1,82 @@
+{
+  "result_type": "BusinessOutcome",
+  "result": {
+    "type": "BusinessOutcome",
+    "kind": "invalid_account",
+    "detail": "Invalid account: Destination or source account 99999 does not exist in ParaBank system. Server returned: An internal error has occurred and has been logged."
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "step_id": "step-001",
+      "action_type": "navigate",
+      "description": "Navigate to the ParaBank login page",
+      "risk_level": "read",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_error/screenshots/step_001.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Text found: 'Customer Login'",
+      "outcome": "success"
+    },
+    {
+      "step_num": 2,
+      "step_id": "step-002",
+      "action_type": "type",
+      "description": "Type username credential",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_error/screenshots/step_002.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Element enabled: Username field",
+      "outcome": "success"
+    },
+    {
+      "step_num": 3,
+      "step_id": "step-003",
+      "action_type": "type",
+      "description": "Type password credential",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_error/screenshots/step_003.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Element enabled: Password field",
+      "outcome": "success"
+    },
+    {
+      "step_num": 4,
+      "step_id": "step-004",
+      "action_type": "click",
+      "description": "Submit login form",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_error/screenshots/step_004.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Text found: 'Accounts Overview'",
+      "outcome": "success"
+    },
+    {
+      "step_num": 5,
+      "step_id": "step-005",
+      "action_type": "navigate",
+      "description": "Navigate to Transfer Funds page",
+      "risk_level": "read",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_error/screenshots/step_005.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Text found: 'Transfer Funds'",
+      "outcome": "success"
+    },
+    {
+      "step_num": 6,
+      "step_id": "step-006",
+      "action_type": "select",
+      "description": "Select source account [REDACTED:account_number]",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_error/screenshots/step_006.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Attribute 'value'='99999' \u2713",
+      "outcome": "error_signal:BusinessOutcome"
+    }
+  ]
+}

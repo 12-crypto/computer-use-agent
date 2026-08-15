@@ -1,0 +1,81 @@
+{
+  "result_type": "Failure",
+  "result": {
+    "type": "Failure",
+    "step": "step-006",
+    "expected": "Action select to succeed",
+    "observed": "Locator.select_option: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"select#fromAccountId\")\n    - locator resolved to <select class=\"input\" id=\"fromAccountId\">\u2026</select>\n  - attempting select option action\n    2 \u00d7 waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n      - waiting 100ms\n    30 \u00d7 waiting for element to be visible and enabled\n       - did not find some options\n     - retrying select option action\n       - waiting 500ms\n",
+    "evidence_ref": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_success/screenshots/step_006_fail.png"
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "step_id": "step-001",
+      "action_type": "navigate",
+      "description": "Navigate to the ParaBank login page",
+      "risk_level": "read",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_success/screenshots/step_001.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Text found: 'Customer Login'",
+      "outcome": "success"
+    },
+    {
+      "step_num": 2,
+      "step_id": "step-002",
+      "action_type": "type",
+      "description": "Type username credential \u2014 value is a template placeholder, never stored",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_success/screenshots/step_002.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Element enabled: Username field is enabled",
+      "outcome": "success"
+    },
+    {
+      "step_num": 3,
+      "step_id": "step-003",
+      "action_type": "type",
+      "description": "Type password credential \u2014 placeholder only, value never stored in artifact",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_success/screenshots/step_003.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Element enabled: Password field is enabled",
+      "outcome": "success"
+    },
+    {
+      "step_num": 4,
+      "step_id": "step-004",
+      "action_type": "click",
+      "description": "Submit login form and wait for accounts overview",
+      "risk_level": "write",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_success/screenshots/step_004.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Text found: 'Accounts Overview'",
+      "outcome": "success"
+    },
+    {
+      "step_num": 5,
+      "step_id": "step-005",
+      "action_type": "click",
+      "description": "Navigate to the Transfer Funds page via the sidebar link",
+      "risk_level": "read",
+      "action_executed": true,
+      "screenshot": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/replay_success/screenshots/step_005.png",
+      "checkpoint_passed": true,
+      "checkpoint_detail": "Text found: 'Transfer Funds'",
+      "outcome": "success"
+    },
+    {
+      "step_num": 6,
+      "step_id": "step-006",
+      "action_type": "select",
+      "description": "Select the source account from the dropdown",
+      "risk_level": "write",
+      "action_executed": false,
+      "action_error": "Locator.select_option: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"select#fromAccountId\")\n    - locator resolved to <select class=\"input\" id=\"fromAccountId\">\u2026</select>\n  - attempting select option action\n    2 \u00d7 waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n      - waiting 100ms\n    30 \u00d7 waiting for element to be visible and enabled\n       - did not find some options\n     - retrying select option action\n       - waiting 500ms\n"
+    }
+  ]
+}

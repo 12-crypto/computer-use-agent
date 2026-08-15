@@ -1,0 +1,7 @@
+{
+  "cdp_ws_url": "ws://127.0.0.1:9222/devtools/browser/a1b2c3d4",
+  "intervention_request": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/escalation_demo/intervention_request.json",
+  "sentinel_file": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/escalation_demo/operator_done.sentinel",
+  "operator_log_file": "/Users/dhruvrathee/Desktop/Assignment_Interface/evidence/escalation_demo/operator_action_log.json",
+  "instructions": "1. Open escalation/mock_operator.html in Chrome\n2. Paste CDP WebSocket URL\n3. Take control of browser session\n4. Click 'Hand Back Control' when done"
+}

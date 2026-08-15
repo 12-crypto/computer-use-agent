@@ -1,0 +1,34 @@
+rules:
+  - domain: "parabank.parasoft.com"
+    routes:
+      - "*"
+    allowed_actions:
+      - navigate
+      - click
+      - type
+      - select
+      - wait
+      - assert
+      - extract
+      - clear
+      - press
+    description: "Full access to ParaBank demo application"
+
+  # Explicitly block any action on production banking domains
+  - domain: "*.bank.com"
+    routes:
+      - "*"
+    allowed_actions: []
+    description: "Production banking domains are never automated"
+
+  - domain: "*.chase.com"
+    routes:
+      - "*"
+    allowed_actions: []
+    description: "Production banking domains are never automated"
+
+  - domain: "*.wellsfargo.com"
+    routes:
+      - "*"
+    allowed_actions: []
+    description: "Production banking domains are never automated"

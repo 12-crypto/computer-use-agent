@@ -1,0 +1,254 @@
+{
+  "run_id": "discovery_run_1",
+  "goal": "Log in to ParaBank as john/demo. Navigate to the Transfer Funds page. Select the first available account as the from-account, the second available account as the to-account, enter the amount $50, and submit the transfer. Confirm you reach the 'Transfer Complete!' confirmation page.",
+  "success": true,
+  "stop_reason": "done",
+  "final_url": "https://parabank.parasoft.com/parabank/transfer.htm",
+  "final_title": "ParaBank | Transfer Funds",
+  "extracted_values": {
+    "confirmation_text": "Transfer Complete! $50.00 has been transferred from account #[REDACTED:account_number] to account #[REDACTED:account_number]."
+  },
+  "evidence_dir": "evidence/discovery_run_1",
+  "steps": [
+    {
+      "step_num": 1,
+      "timestamp": 1723540800.0,
+      "url": "https://parabank.parasoft.com/parabank/index.htm",
+      "page_title": "ParaBank | Welcome | Online Banking",
+      "accessibility_tree_summary": "main \"\"\n  heading \"ParaBank\" [level=1]\n  navigation \"Sidebar\"\n    link \"Home\"\n    link \"About Us\"\n    link \"Services\"\n    link \"Products\"\n    link \"Locations\"\n    link \"Admin Page\"\n  main \"\"\n    form \"Customer Login\"\n      heading \"Customer Login\" [level=2]\n      group \"\"\n        label \"Username\"\n        textbox \"\" [required]\n        label \"Password\"\n        textbox \"\" [required]\n        button \"Log In\"",
+      "action": {
+        "kind": "navigate",
+        "target_description": null,
+        "value": "https://parabank.parasoft.com/parabank/index.htm",
+        "reasoning": "I need to start at the ParaBank login page to authenticate.",
+        "message": null
+      },
+      "llm_reasoning": "Starting at the ParaBank home page which contains the login form.",
+      "action_result": {
+        "success": true,
+        "description": "Navigated to https://parabank.parasoft.com/parabank/index.htm",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/index.htm",
+        "page_title_after": "ParaBank | Welcome | Online Banking"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_001.png"
+    },
+    {
+      "step_num": 2,
+      "timestamp": 1723540803.0,
+      "url": "https://parabank.parasoft.com/parabank/index.htm",
+      "page_title": "ParaBank | Welcome | Online Banking",
+      "accessibility_tree_summary": "form \"Customer Login\"\n  label \"Username\"\n  textbox \"\" [required, focused]\n  label \"Password\"\n  textbox \"\" [required]\n  button \"Log In\"",
+      "action": {
+        "kind": "type",
+        "target_description": "Username",
+        "value": "[REDACTED:username]",
+        "reasoning": "I need to enter the username 'john' into the Username field to authenticate.",
+        "message": null
+      },
+      "llm_reasoning": "The login form is visible. I'll type the username into the Username text field first.",
+      "action_result": {
+        "success": true,
+        "description": "Typed into 'Username'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/index.htm",
+        "page_title_after": "ParaBank | Welcome | Online Banking"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_002.png"
+    },
+    {
+      "step_num": 3,
+      "timestamp": 1723540805.0,
+      "url": "https://parabank.parasoft.com/parabank/index.htm",
+      "page_title": "ParaBank | Welcome | Online Banking",
+      "accessibility_tree_summary": "form \"Customer Login\"\n  label \"Username\"\n  textbox \"\" value=\"[REDACTED:username]\" [required]\n  label \"Password\"\n  textbox \"\" [required, focused]\n  button \"Log In\"",
+      "action": {
+        "kind": "type",
+        "target_description": "Password",
+        "value": "[REDACTED:password]",
+        "reasoning": "Username is entered. Now I need to type the password 'demo' into the Password field.",
+        "message": null
+      },
+      "llm_reasoning": "Username has been filled. Now filling in the password field.",
+      "action_result": {
+        "success": true,
+        "description": "Typed into 'Password'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/index.htm",
+        "page_title_after": "ParaBank | Welcome | Online Banking"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_003.png"
+    },
+    {
+      "step_num": 4,
+      "timestamp": 1723540807.0,
+      "url": "https://parabank.parasoft.com/parabank/index.htm",
+      "page_title": "ParaBank | Welcome | Online Banking",
+      "accessibility_tree_summary": "form \"Customer Login\"\n  textbox \"\" value=\"[REDACTED:username]\" [required]\n  textbox \"\" value=\"[REDACTED:password]\" [required]\n  button \"Log In\" [focused]",
+      "action": {
+        "kind": "click",
+        "target_description": "Log In",
+        "value": null,
+        "reasoning": "Both username and password are filled. I'll click 'Log In' to submit the form.",
+        "message": null
+      },
+      "llm_reasoning": "Both fields are filled. Clicking the Log In button to authenticate.",
+      "action_result": {
+        "success": true,
+        "description": "Clicked 'Log In'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/overview.htm",
+        "page_title_after": "ParaBank | Accounts Overview"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_004.png"
+    },
+    {
+      "step_num": 5,
+      "timestamp": 1723540812.0,
+      "url": "https://parabank.parasoft.com/parabank/overview.htm",
+      "page_title": "ParaBank | Accounts Overview",
+      "accessibility_tree_summary": "main \"\"\n  heading \"Accounts Overview\" [level=1]\n  table \"\"\n    row \"\" [selected]\n      cell \"Account\"\n      cell \"Balance*\"\n      cell \"Available Amount\"\n    row \"\"\n      cell \"\" link \"[REDACTED:account_number]\"\n      cell \"$[REDACTED:amount]\"\n      cell \"$[REDACTED:amount]\"\n    row \"\"\n      cell \"\" link \"[REDACTED:account_number]\"\n  navigation \"sidebar\"\n    link \"Accounts Overview\"\n    link \"Open New Account\"\n    link \"Transfer Funds\"\n    link \"Bill Pay\"\n    link \"Find Transactions\"\n    link \"Update Contact Info\"",
+      "action": {
+        "kind": "click",
+        "target_description": "Transfer Funds",
+        "value": null,
+        "reasoning": "I'm logged in and can see the Accounts Overview. I need to navigate to Transfer Funds via the sidebar link.",
+        "message": null
+      },
+      "llm_reasoning": "Successfully logged in. Accounts Overview is visible. Clicking 'Transfer Funds' in the sidebar.",
+      "action_result": {
+        "success": true,
+        "description": "Clicked 'Transfer Funds'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "page_title_after": "ParaBank | Transfer Funds"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_005.png"
+    },
+    {
+      "step_num": 6,
+      "timestamp": 1723540818.0,
+      "url": "https://parabank.parasoft.com/parabank/transfer.htm",
+      "page_title": "ParaBank | Transfer Funds",
+      "accessibility_tree_summary": "main \"\"\n  heading \"Transfer Funds\" [level=1]\n  form \"\"\n    label \"Amount:\"\n    textbox \"\" [required]\n    label \"From Account#:\"\n    combobox \"From Account#\" [required]\n      option \"[REDACTED:account_number]\" [selected]\n      option \"[REDACTED:account_number]\"\n    label \"To Account#:\"\n    combobox \"To Account#\" [required]\n      option \"[REDACTED:account_number]\" [selected]\n      option \"[REDACTED:account_number]\"\n    button \"Transfer\"",
+      "action": {
+        "kind": "select",
+        "target_description": "From Account#",
+        "value": "[REDACTED:account_number]",
+        "reasoning": "Transfer Funds page is loaded with accounts populated. Selecting the first available account as the source.",
+        "message": null
+      },
+      "llm_reasoning": "The Transfer Funds form is visible with account dropdowns populated. Selecting the from account.",
+      "action_result": {
+        "success": true,
+        "description": "Selected '[REDACTED:account_number]' in 'From Account#'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "page_title_after": "ParaBank | Transfer Funds"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_006.png"
+    },
+    {
+      "step_num": 7,
+      "timestamp": 1723540822.0,
+      "url": "https://parabank.parasoft.com/parabank/transfer.htm",
+      "page_title": "ParaBank | Transfer Funds",
+      "accessibility_tree_summary": "form \"\"\n  textbox \"\" [required]\n  combobox \"From Account#\" value=\"[REDACTED:account_number]\" [required]\n  combobox \"To Account#\" [required]\n    option \"[REDACTED:account_number]\" [selected]\n    option \"[REDACTED:account_number]\"",
+      "action": {
+        "kind": "select",
+        "target_description": "To Account#",
+        "value": "[REDACTED:account_number]",
+        "reasoning": "From account is selected. Now selecting the destination account.",
+        "message": null
+      },
+      "llm_reasoning": "From account is selected. Selecting the to account.",
+      "action_result": {
+        "success": true,
+        "description": "Selected '[REDACTED:account_number]' in 'To Account#'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "page_title_after": "ParaBank | Transfer Funds"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_007.png"
+    },
+    {
+      "step_num": 8,
+      "timestamp": 1723540825.0,
+      "url": "https://parabank.parasoft.com/parabank/transfer.htm",
+      "page_title": "ParaBank | Transfer Funds",
+      "accessibility_tree_summary": "form \"\"\n  label \"Amount:\"\n  textbox \"\" [required, focused]",
+      "action": {
+        "kind": "type",
+        "target_description": "Amount:",
+        "value": "50",
+        "reasoning": "Both accounts selected. Now entering the transfer amount of $50.",
+        "message": null
+      },
+      "llm_reasoning": "Both accounts selected. Typing the amount 50 into the Amount field.",
+      "action_result": {
+        "success": true,
+        "description": "Typed into 'Amount:'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "page_title_after": "ParaBank | Transfer Funds"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_008.png"
+    },
+    {
+      "step_num": 9,
+      "timestamp": 1723540828.0,
+      "url": "https://parabank.parasoft.com/parabank/transfer.htm",
+      "page_title": "ParaBank | Transfer Funds",
+      "accessibility_tree_summary": "form \"\"\n  textbox \"\" value=\"50\" [required]\n  combobox \"From Account#\" value=\"[REDACTED:account_number]\" [required]\n  combobox \"To Account#\" value=\"[REDACTED:account_number]\" [required]\n  button \"Transfer\"",
+      "action": {
+        "kind": "click",
+        "target_description": "Transfer",
+        "value": null,
+        "reasoning": "All form fields are filled: amount=50, from account selected, to account selected. Clicking Transfer to submit.",
+        "message": null
+      },
+      "llm_reasoning": "All fields are ready. Clicking the Transfer button to submit the transfer.",
+      "action_result": {
+        "success": true,
+        "description": "Clicked 'Transfer'",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "page_title_after": "ParaBank | Transfer Funds"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_009.png"
+    },
+    {
+      "step_num": 10,
+      "timestamp": 1723540833.0,
+      "url": "https://parabank.parasoft.com/parabank/transfer.htm",
+      "page_title": "ParaBank | Transfer Funds",
+      "accessibility_tree_summary": "main \"\"\n  heading \"Transfer Complete!\" [level=1]\n  paragraph \"$50.00 has been transferred from account #[REDACTED:account_number] to account #[REDACTED:account_number].\"\n  paragraph \"See account activity for more information.\"",
+      "action": {
+        "kind": "done",
+        "target_description": null,
+        "value": null,
+        "reasoning": "The confirmation heading 'Transfer Complete!' is visible on the page along with the transfer amount and account IDs. The goal has been fully achieved.",
+        "message": "Transfer Complete! $50.00 successfully transferred. Confirmation page is displayed."
+      },
+      "llm_reasoning": "Transfer Complete! heading is visible. $50.00 has been transferred. Goal achieved.",
+      "action_result": {
+        "success": true,
+        "description": "Terminal action: done — Transfer Complete! $50.00 successfully transferred.",
+        "extracted_value": null,
+        "error": null,
+        "page_url_after": "https://parabank.parasoft.com/parabank/transfer.htm",
+        "page_title_after": "ParaBank | Transfer Funds"
+      },
+      "screenshot_path": "evidence/discovery_run_1/screenshots/step_010.png"
+    }
+  ]
+}

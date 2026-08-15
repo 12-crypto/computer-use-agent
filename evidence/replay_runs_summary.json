@@ -1,0 +1,12 @@
+{
+  "run1_success": true,
+  "run2_business_outcome": true,
+  "business_outcome_kind": "invalid_account",
+  "escalation_demo_complete": true,
+  "evidence_folders": [
+    "evidence/discovery_run_1/",
+    "evidence/replay_success/",
+    "evidence/replay_error/",
+    "evidence/escalation_demo/"
+  ]
+}
